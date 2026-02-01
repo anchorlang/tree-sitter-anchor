@@ -1,0 +1,28 @@
+{
+  "grammars": [
+    {
+      "name": "anchor",
+      "camelCase": false,
+      "scope": "source.anchor",
+      "path": ".",
+      "file-types": [
+        "anc"
+      ],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^anchor$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for the Anchor programming language",
+    "authors": [],
+    "links": {
+      "repository": "https://github.com/anchorlang/tree-sitter-anchor"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "node": true
+  }
+}

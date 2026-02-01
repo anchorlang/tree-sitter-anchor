@@ -1,0 +1,367 @@
+================================================================================
+Import statement
+================================================================================
+
+from core.math import abs
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_statement
+    path: (module_path
+      (identifier)
+      (identifier))
+    imports: (identifier)))
+
+================================================================================
+Import multiple symbols
+================================================================================
+
+from utils import sign, clamp
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_statement
+    path: (module_path
+      (identifier))
+    imports: (identifier)
+    imports: (identifier)))
+
+================================================================================
+Simple function
+================================================================================
+
+func add(a: int, b: int): int
+    return a + b
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier (identifier)))
+      (parameter
+        name: (identifier)
+        type: (type_identifier (identifier))))
+    return_type: (type_identifier (identifier))
+    body: (return_statement
+      value: (binary_expression
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Void function
+================================================================================
+
+func greet()
+    var x = 5
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (variable_declaration
+      name: (identifier)
+      value: (integer_literal))))
+
+================================================================================
+Export function
+================================================================================
+
+export func sign(x: int): int
+    return x
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier (identifier))))
+    return_type: (type_identifier (identifier))
+    body: (return_statement
+      value: (identifier))))
+
+================================================================================
+Generic function
+================================================================================
+
+func max[T](a: T, b: T): T
+    return a
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    type_parameters: (type_parameter_list
+      (type_parameter (identifier)))
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier (identifier)))
+      (parameter
+        name: (identifier)
+        type: (type_identifier (identifier))))
+    return_type: (type_identifier (identifier))
+    body: (return_statement
+      value: (identifier))))
+
+================================================================================
+Extern function declaration
+================================================================================
+
+extern func malloc(size: usize): *void
+extern func free(ptr: *void)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (extern_function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier (identifier))))
+    return_type: (pointer_type
+      (type_identifier (identifier))))
+  (extern_function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (pointer_type
+          (type_identifier (identifier)))))))
+
+================================================================================
+Struct with fields
+================================================================================
+
+struct Point
+    x: int
+    y: int
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_definition
+    name: (identifier)
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier (identifier)))
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier (identifier)))))
+
+================================================================================
+Struct with methods
+================================================================================
+
+struct Pair
+    a: int
+    b: int
+
+    func sum(): int
+        return self.a + self.b
+    end
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_definition
+    name: (identifier)
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier (identifier)))
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier (identifier)))
+    (method_definition
+      name: (identifier)
+      parameters: (parameter_list)
+      return_type: (type_identifier (identifier))
+      body: (return_statement
+        value: (binary_expression
+          (field_expression
+            object: (self)
+            field: (identifier))
+          (field_expression
+            object: (self)
+            field: (identifier)))))))
+
+================================================================================
+Generic struct
+================================================================================
+
+struct Pair[K, V]
+    key: K
+    value: V
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_definition
+    name: (identifier)
+    type_parameters: (type_parameter_list
+      (type_parameter (identifier))
+      (type_parameter (identifier)))
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier (identifier)))
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier (identifier)))))
+
+================================================================================
+Struct with generic method
+================================================================================
+
+struct HeapAllocator
+
+    func create[T](): *T
+        return malloc(sizeof(T)) as *T
+    end
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_definition
+    name: (identifier)
+    (method_definition
+      name: (identifier)
+      type_parameters: (type_parameter_list
+        (type_parameter (identifier)))
+      parameters: (parameter_list)
+      return_type: (pointer_type
+        (type_identifier (identifier)))
+      body: (return_statement
+        value: (cast_expression
+          value: (call_expression
+            function: (identifier)
+            arguments: (sizeof_expression
+              type: (type_identifier (identifier))))
+          type: (pointer_type
+            (type_identifier (identifier))))))))
+
+================================================================================
+Enum definition
+================================================================================
+
+enum Color
+    RED
+    GREEN
+    BLUE
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (enum_definition
+    name: (identifier)
+    (enum_variant (identifier))
+    (enum_variant (identifier))
+    (enum_variant (identifier))))
+
+================================================================================
+Export enum
+================================================================================
+
+export enum Direction
+    NORTH
+    SOUTH
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (enum_definition
+    name: (identifier)
+    (enum_variant (identifier))
+    (enum_variant (identifier))))
+
+================================================================================
+Interface definition
+================================================================================
+
+interface Hashable
+    func hash(): int
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (interface_definition
+    name: (identifier)
+    (interface_method
+      name: (identifier)
+      parameters: (parameter_list)
+      return_type: (type_identifier (identifier)))))
+
+================================================================================
+Variable declarations
+================================================================================
+
+var counter = 0
+var name: string = "anchor"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    name: (identifier)
+    value: (integer_literal))
+  (variable_declaration
+    name: (identifier)
+    type: (type_identifier (identifier))
+    value: (string_literal)))
+
+================================================================================
+Constant declarations
+================================================================================
+
+const PI = 3.14f
+const MAX_SIZE: int = 1024
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    name: (identifier)
+    value: (float_literal))
+  (const_declaration
+    name: (identifier)
+    type: (type_identifier (identifier))
+    value: (integer_literal)))
+
+================================================================================
+Export declarations
+================================================================================
+
+export const TAU = 6.28
+export var counter = 0
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    name: (identifier)
+    value: (float_literal))
+  (variable_declaration
+    name: (identifier)
+    value: (integer_literal)))

@@ -1,0 +1,279 @@
+# Comprehensive Anchor example
+
+from core.math import abs
+from utils import sign, clamp
+
+# Constants and variables
+const PI = 3.14f
+const MAX_SIZE: int = 1024
+var counter = 0
+var name: string = "anchor"
+
+export const TAU = 6.28
+
+# Extern FFI
+extern func malloc(size: usize): *void
+extern func free(ptr: *void)
+extern func memset(ptr: *void, value: int, size: usize): *void
+
+# Simple function
+func add(a: int, b: int): int
+    return a + b
+end
+
+# Void function
+func greet()
+    var x = 5
+end
+
+# Export function
+export func sign(x: int): int
+    if x < 0
+        return -1
+    elseif x > 0
+        return 1
+    else
+        return 0
+    end
+end
+
+# Struct with fields
+struct Point
+    x: int
+    y: int
+end
+
+# Struct with methods
+struct Pair
+    a: int
+    b: int
+
+    func sum(): int
+        return self.a + self.b
+    end
+
+    func hash(): int
+        return self.a ^ self.b
+    end
+end
+
+# Struct with reference
+struct Rect
+    w: int
+    h: int
+
+    func area(): int
+        return self.w * self.h
+    end
+end
+
+# Empty struct
+struct HeapAllocator
+
+    func create[T](): *T
+        return malloc(sizeof(T)) as *T
+    end
+
+    func destroy[T](ptr: *T)
+        free(ptr as *void)
+    end
+end
+
+# Generic struct
+struct Container[K, V]
+    key: K
+    value: V
+end
+
+# Self-referential struct
+struct Node[T]
+    value: T
+    next: *Node[T]
+end
+
+# Enum
+enum Color
+    RED
+    GREEN
+    BLUE
+end
+
+export enum Direction
+    NORTH
+    SOUTH
+    EAST
+    WEST
+end
+
+# Interface
+interface Hashable
+    func hash(): int
+end
+
+interface Printable
+    func to_string(): string
+end
+
+# Generic function
+func max[T](a: T, b: T): T
+    if a > b
+        return a
+    end
+    return b
+end
+
+# Function using interface
+func get_hash(h: &Hashable): int
+    return h.hash()
+end
+
+# Main function demonstrating features
+func main(): int
+    # Variables
+    var count = 0
+    var x: int = 42
+    const LIMIT = 100
+
+    # Struct construction
+    var p = Point(x = 3, y = 7)
+    var ref = &p
+    var val = ref.x
+
+    # Pointer operations
+    var ptr: *int = &x
+    *ptr = 10
+    var read_val = *ptr
+
+    # Generic struct
+    var pair = Container[int, int](key = 42, value = 10)
+
+    # Generic function call
+    var m = max(3, 5)
+    var m2 = max[int](7, 2)
+
+    # Enum usage
+    var c = Color.RED
+    var n = c as int
+
+    # Match
+    match x
+    case 0
+        return 0
+    case 1
+        return 1
+    case 2, 3, 4
+        return 2
+    else
+        return -1
+    end
+
+    # Arrays and slices
+    var arr: int[5] = [1, 2, 3, 4, 5]
+    var elem = arr[2]
+    var len = arr.len
+    var s: int[] = arr
+    var selem = s[0]
+
+    # If/elseif/else
+    if x > 0
+        count += 1
+    elseif x < 0
+        count -= 1
+    else
+        count = 0
+    end
+
+    # For loop
+    var result = 0
+    for i in 0 until 10
+        result += i
+    end
+
+    # For loop with step
+    for i in 0 until 100 step 2
+        result += i
+    end
+
+    # While loop
+    var i = 0
+    while i < 10
+        i += 1
+    end
+
+    # Break and continue
+    for j in 0 until 100
+        if j > 10
+            break
+        end
+        if j == 5
+            continue
+        end
+        result += j
+    end
+
+    # Boolean operators
+    if count > 0 and result < 1000
+        count = 1
+    end
+    if count == 0 or result == 0
+        count = 2
+    end
+    if not (count == 0)
+        count = 3
+    end
+
+    # Compound assignment
+    x += 5
+    x -= 3
+    x *= 2
+    x /= 2
+
+    # Pointer arithmetic
+    var buf: *int = malloc(16) as *int
+    *buf = 10
+    var second = buf + 1
+    *second = 42
+    var diff = second - buf
+    free(buf as *void)
+
+    # Sizeof
+    var sz = sizeof(int)
+    var psz = sizeof(Point)
+
+    # Cast
+    var uval: usize = 10
+    var ival = uval as int
+
+    # With statement (new variable)
+    with var r = Pair(a = 1, b = 2)
+        var inner = r.sum()
+    end
+
+    # String
+    var greeting = "hello world"
+    var sptr: *byte = greeting.ptr
+    var slen: usize = greeting.len
+
+    # Interface dispatch
+    var pair2 = Pair(a = 3, b = 9)
+    var h = get_hash(&pair2)
+
+    # HeapAllocator generic methods
+    var heap = HeapAllocator()
+    var hptr = heap.create[int]()
+    *hptr = 42
+    heap.destroy[int](hptr)
+
+    # Null pointer
+    var np: *int = null
+
+    # Pointer truthiness
+    if np
+        return 1
+    end
+
+    # Nested function calls
+    var nested = add(add(1, 2), add(3, 4))
+
+    return 0
+end

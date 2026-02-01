@@ -1,0 +1,509 @@
+================================================================================
+Function call
+================================================================================
+
+func main(): int
+    return add(1, 2)
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (return_statement
+      value: (call_expression
+        function: (identifier)
+        arguments: (integer_literal)
+        arguments: (integer_literal)))))
+
+================================================================================
+Nested function calls
+================================================================================
+
+func main(): int
+    return add(add(1, 2), add(3, 4))
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (return_statement
+      value: (call_expression
+        function: (identifier)
+        arguments: (call_expression
+          function: (identifier)
+          arguments: (integer_literal)
+          arguments: (integer_literal))
+        arguments: (call_expression
+          function: (identifier)
+          arguments: (integer_literal)
+          arguments: (integer_literal))))))
+
+================================================================================
+Named arguments (struct construction)
+================================================================================
+
+func main(): int
+    var p = Point(x = 3, y = 7)
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (variable_declaration
+      name: (identifier)
+      value: (call_expression
+        function: (identifier)
+        arguments: (named_argument
+          name: (identifier)
+          value: (integer_literal))
+        arguments: (named_argument
+          name: (identifier)
+          value: (integer_literal))))))
+
+================================================================================
+Generic function call
+================================================================================
+
+func main(): int
+    var m = max[int](7, 2)
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (variable_declaration
+      name: (identifier)
+      value: (call_expression
+        function: (index_expression
+          object: (identifier)
+          index: (identifier))
+        arguments: (integer_literal)
+        arguments: (integer_literal)))))
+
+================================================================================
+Generic struct literal
+================================================================================
+
+func main(): int
+    var p = Pair[int, int](key = 42, value = 10)
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (variable_declaration
+      name: (identifier)
+      value: (generic_call_expression
+        function: (identifier)
+        type_arguments: (type_identifier (identifier))
+        type_arguments: (type_identifier (identifier))
+        arguments: (named_argument
+          name: (identifier)
+          value: (integer_literal))
+        arguments: (named_argument
+          name: (identifier)
+          value: (integer_literal))))))
+
+================================================================================
+Generic method call
+================================================================================
+
+func main(): int
+    var hptr = heap.create[int]()
+    heap.destroy[int](hptr)
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (variable_declaration
+      name: (identifier)
+      value: (call_expression
+        function: (index_expression
+          object: (field_expression
+            object: (identifier)
+            field: (identifier))
+          index: (identifier))))
+    body: (expression_statement
+      (call_expression
+        function: (index_expression
+          object: (field_expression
+            object: (identifier)
+            field: (identifier))
+          index: (identifier))
+        arguments: (identifier)))))
+
+================================================================================
+Index expression
+================================================================================
+
+func main(): int
+    return arr[2]
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (return_statement
+      value: (index_expression
+        object: (identifier)
+        index: (integer_literal)))))
+
+================================================================================
+Field expression
+================================================================================
+
+func main(): int
+    return p.x
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (return_statement
+      value: (field_expression
+        object: (identifier)
+        field: (identifier)))))
+
+================================================================================
+Array literal
+================================================================================
+
+func main(): int
+    var arr = [1, 2, 3, 4, 5]
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (variable_declaration
+      name: (identifier)
+      value: (array_literal
+        (integer_literal)
+        (integer_literal)
+        (integer_literal)
+        (integer_literal)
+        (integer_literal)))))
+
+================================================================================
+Reference and dereference
+================================================================================
+
+func main(): int
+    var x = 42
+    var ref = &x
+    var val = *ref
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (variable_declaration
+      name: (identifier)
+      value: (integer_literal))
+    body: (variable_declaration
+      name: (identifier)
+      value: (reference_expression
+        value: (identifier)))
+    body: (variable_declaration
+      name: (identifier)
+      value: (dereference_expression
+        value: (identifier)))))
+
+================================================================================
+Dereference assignment
+================================================================================
+
+func main(): int
+    var x = 5
+    var ptr: *int = &x
+    *ptr = 10
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (variable_declaration
+      name: (identifier)
+      value: (integer_literal))
+    body: (variable_declaration
+      name: (identifier)
+      type: (pointer_type
+        (type_identifier (identifier)))
+      value: (reference_expression
+        value: (identifier)))
+    body: (assignment_statement
+      left: (dereference_expression
+        value: (identifier))
+      right: (integer_literal))))
+
+================================================================================
+Cast expression
+================================================================================
+
+func main(): int
+    var x: usize = 10
+    return x as int
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (variable_declaration
+      name: (identifier)
+      type: (type_identifier (identifier))
+      value: (integer_literal))
+    body: (return_statement
+      value: (cast_expression
+        value: (identifier)
+        type: (type_identifier (identifier))))))
+
+================================================================================
+Sizeof expression
+================================================================================
+
+func main(): int
+    return sizeof(int)
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (return_statement
+      value: (sizeof_expression
+        type: (type_identifier (identifier))))))
+
+================================================================================
+Boolean operators
+================================================================================
+
+func main(): int
+    if a > 0 and b < 10
+        return 1
+    end
+    if not done
+        return 0
+    end
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (if_statement
+      condition: (binary_expression
+        (binary_expression
+          (identifier)
+          (integer_literal))
+        (binary_expression
+          (identifier)
+          (integer_literal)))
+      body: (return_statement
+        value: (integer_literal)))
+    body: (if_statement
+      condition: (unary_expression
+        operand: (identifier))
+      body: (return_statement
+        value: (integer_literal)))))
+
+================================================================================
+Pointer arithmetic
+================================================================================
+
+func main(): int
+    var second = buf + 1
+    var diff = second - buf
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (variable_declaration
+      name: (identifier)
+      value: (binary_expression
+        (identifier)
+        (integer_literal)))
+    body: (variable_declaration
+      name: (identifier)
+      value: (binary_expression
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Enum member access
+================================================================================
+
+func main(): int
+    var c = Color.RED
+    var n = c as int
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (variable_declaration
+      name: (identifier)
+      value: (field_expression
+        object: (identifier)
+        field: (identifier)))
+    body: (variable_declaration
+      name: (identifier)
+      value: (cast_expression
+        value: (identifier)
+        type: (type_identifier (identifier))))))
+
+================================================================================
+Self keyword
+================================================================================
+
+struct Point
+    x: int
+
+    func get_x(): int
+        return self.x
+    end
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_definition
+    name: (identifier)
+    (field_declaration
+      name: (identifier)
+      type: (type_identifier (identifier)))
+    (method_definition
+      name: (identifier)
+      parameters: (parameter_list)
+      return_type: (type_identifier (identifier))
+      body: (return_statement
+        value: (field_expression
+          object: (self)
+          field: (identifier))))))
+
+================================================================================
+String literal
+================================================================================
+
+func main(): int
+    var s = "hello world"
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (variable_declaration
+      name: (identifier)
+      value: (string_literal))))
+
+================================================================================
+Null and boolean literals
+================================================================================
+
+func main(): int
+    var np: *int = null
+    var flag = true
+    var done = false
+end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    name: (identifier)
+    parameters: (parameter_list)
+    return_type: (type_identifier (identifier))
+    body: (variable_declaration
+      name: (identifier)
+      type: (pointer_type
+        (type_identifier (identifier)))
+      value: (null_literal))
+    body: (variable_declaration
+      name: (identifier)
+      value: (boolean_literal))
+    body: (variable_declaration
+      name: (identifier)
+      value: (boolean_literal))))
+
+================================================================================
+Comment
+================================================================================
+
+# This is a comment
+var x = 5  # inline comment
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (variable_declaration
+    name: (identifier)
+    value: (integer_literal))
+  (comment))

@@ -1,0 +1,14 @@
+node_modules/
+build/
+prebuilds/
+target/
+*.wasm
+*.o
+*.a
+*.dylib
+*.so
+*.dll
+*.obj
+*.lib
+*.exp
+.build/
